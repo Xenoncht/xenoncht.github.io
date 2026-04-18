@@ -4,11 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
     <title>轻舟 · 云盘</title>
-    <!-- 使用 Inter 字体，更具现代高级感 -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
-    <!-- Font Awesome 图标库 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
         * {
@@ -28,7 +26,6 @@
             color: #1e293b;
         }
 
-        /* 主卡片容器 —— 玻璃态质感 */
         .app-container {
             width: 100%;
             max-width: 1100px;
@@ -37,25 +34,13 @@
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             border-radius: 36px;
-            box-shadow: 
-                0 20px 40px -8px rgba(18, 52, 106, 0.08),
-                0 4px 12px rgba(0, 0, 0, 0.02),
-                inset 0 1px 0 rgba(255, 255, 255, 0.6);
+            box-shadow: 0 20px 40px -8px rgba(18, 52, 106, 0.08), 0 4px 12px rgba(0, 0, 0, 0.02), inset 0 1px 0 rgba(255, 255, 255, 0.6);
             border: 1px solid rgba(255, 255, 255, 0.5);
             overflow: hidden;
             display: flex;
             flex-direction: column;
-            transition: box-shadow 0.3s ease;
         }
 
-        .app-container:hover {
-            box-shadow: 
-                0 24px 48px -12px rgba(18, 52, 106, 0.12),
-                0 6px 16px rgba(0, 0, 0, 0.04),
-                inset 0 1px 0 rgba(255, 255, 255, 0.8);
-        }
-
-        /* 顶部导航栏 —— 极简 */
         .navbar {
             padding: 1.5rem 2rem;
             display: flex;
@@ -73,13 +58,11 @@
         .logo-icon {
             font-size: 1.8rem;
             color: #2b6eb3;
-            filter: drop-shadow(0 4px 6px rgba(43, 110, 179, 0.15));
         }
 
         .logo-text {
             font-weight: 500;
             font-size: 1.3rem;
-            letter-spacing: -0.02em;
             color: #1e3a5f;
         }
 
@@ -94,10 +77,7 @@
             padding: 0.4rem 1rem;
             border-radius: 40px;
             font-size: 0.8rem;
-            font-weight: 500;
             color: #2b6eb3;
-            border: 1px solid rgba(43, 110, 179, 0.15);
-            backdrop-filter: blur(4px);
         }
 
         .logout-btn {
@@ -108,10 +88,6 @@
             cursor: pointer;
             padding: 8px 10px;
             border-radius: 30px;
-            transition: all 0.2s;
-            display: flex;
-            align-items: center;
-            gap: 6px;
         }
 
         .logout-btn:hover {
@@ -119,7 +95,6 @@
             color: #2b6eb3;
         }
 
-        /* 登录面板 —— 优雅居中 */
         .login-panel {
             flex: 1;
             display: flex;
@@ -132,22 +107,20 @@
         .welcome-title {
             font-weight: 400;
             font-size: 2.2rem;
-            letter-spacing: -0.03em;
             color: #1e3a5f;
             margin-bottom: 0.5rem;
         }
 
         .welcome-sub {
             color: #5e718d;
-            margin-bottom: 2.5rem;
-            font-weight: 350;
+            margin-bottom: 2rem;
         }
 
         .input-wrapper {
             width: 100%;
             max-width: 340px;
             position: relative;
-            margin-bottom: 1.8rem;
+            margin-bottom: 1.5rem;
         }
 
         .input-wrapper i {
@@ -156,7 +129,6 @@
             top: 50%;
             transform: translateY(-50%);
             color: #8a9db0;
-            font-size: 1rem;
         }
 
         .glass-input {
@@ -166,23 +138,12 @@
             border: 1.5px solid rgba(255, 255, 255, 0.8);
             border-radius: 60px;
             font-size: 1rem;
-            font-family: 'Inter', sans-serif;
-            color: #1e293b;
             outline: none;
-            backdrop-filter: blur(5px);
-            transition: all 0.25s;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
         }
 
         .glass-input:focus {
             border-color: #2b6eb3;
             background: rgba(255, 255, 255, 0.8);
-            box-shadow: 0 6px 16px rgba(43, 110, 179, 0.08);
-        }
-
-        .glass-input::placeholder {
-            color: #9aabbe;
-            font-weight: 350;
         }
 
         .login-action-btn {
@@ -195,27 +156,37 @@
             color: white;
             font-size: 1rem;
             font-weight: 500;
-            font-family: 'Inter', sans-serif;
             cursor: pointer;
-            transition: all 0.25s;
-            box-shadow: 0 8px 20px -8px rgba(30, 58, 95, 0.25);
-            border: 1px solid rgba(255,255,255,0.1);
-            letter-spacing: -0.01em;
+            margin-top: 0.5rem;
         }
 
         .login-action-btn:hover {
             background: #2b6eb3;
-            transform: scale(1.01);
-            box-shadow: 0 12px 24px -8px rgba(43, 110, 179, 0.3);
         }
 
         .hint-text {
-            margin-top: 1.2rem;
+            margin-top: 1.5rem;
             font-size: 0.8rem;
             color: #8599ae;
         }
 
-        /* 文件管理主界面 */
+        .secondary-btn {
+            width: 100%;
+            max-width: 340px;
+            padding: 0.8rem;
+            border-radius: 60px;
+            border: 1px solid rgba(43, 110, 179, 0.3);
+            background: transparent;
+            color: #2b6eb3;
+            font-size: 0.9rem;
+            cursor: pointer;
+            margin-top: 0.8rem;
+        }
+
+        .secondary-btn:hover {
+            background: rgba(43, 110, 179, 0.05);
+        }
+
         .file-manager {
             flex: 1;
             display: flex;
@@ -236,11 +207,9 @@
             align-items: center;
             gap: 8px;
             color: #4b6589;
-            font-size: 0.9rem;
             background: rgba(255,255,255,0.3);
-            padding: 0.3rem 1rem 0.3rem 1.2rem;
+            padding: 0.3rem 1.2rem;
             border-radius: 40px;
-            backdrop-filter: blur(4px);
         }
 
         .upload-area {
@@ -251,31 +220,23 @@
         .icon-btn {
             background: rgba(255,255,255,0.5);
             border: 1px solid rgba(255,255,255,0.7);
-            backdrop-filter: blur(4px);
             padding: 0.6rem 1.2rem;
             border-radius: 40px;
             color: #2b6eb3;
             font-weight: 500;
-            font-size: 0.9rem;
             cursor: pointer;
-            transition: all 0.2s;
             display: flex;
             align-items: center;
             gap: 8px;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
         }
 
         .icon-btn:hover {
             background: white;
-            border-color: #cbd6e4;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.04);
         }
 
-        /* 文件列表 —— 干净极简 */
         .file-list-container {
             flex: 1;
             overflow-y: auto;
-            padding-right: 4px;
         }
 
         .file-table {
@@ -286,25 +247,19 @@
         .file-table th {
             text-align: left;
             padding: 0.8rem 0.5rem;
+            color: #62748c;
             font-weight: 500;
             font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 0.03em;
-            color: #62748c;
             border-bottom: 1px solid rgba(0,0,0,0.05);
         }
 
         .file-table td {
             padding: 0.9rem 0.5rem;
             border-bottom: 1px solid rgba(0,0,0,0.03);
-            color: #1e3a5f;
-            font-size: 0.95rem;
         }
 
         .file-row {
             cursor: pointer;
-            transition: background 0.15s;
-            border-radius: 12px;
         }
 
         .file-row:hover {
@@ -317,14 +272,8 @@
             gap: 12px;
         }
 
-        .file-name i {
-            width: 20px;
-            color: #5e7a9c;
-        }
-
         .delete-icon {
             color: #a0b3c9;
-            transition: color 0.15s;
             cursor: pointer;
         }
 
@@ -336,7 +285,6 @@
             padding: 3rem;
             text-align: center;
             color: #8699b0;
-            font-weight: 350;
         }
 
         .loading-spinner {
@@ -345,38 +293,81 @@
             padding: 3rem;
         }
 
-        /* 辅助 */
         .hidden {
             display: none !important;
+        }
+
+        .back-link {
+            margin-top: 1rem;
+        }
+        
+        .back-link a {
+            color: #5e718d;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        
+        .back-link a:hover {
+            color: #2b6eb3;
+        }
+
+        .token-status {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #3fb58b;
+            font-size: 0.8rem;
+            margin-bottom: 1rem;
         }
     </style>
 </head>
 <body>
     <div class="app-container">
-        <!-- 导航栏 -->
         <div class="navbar">
             <div class="logo-area">
                 <i class="fas fa-cloud logo-icon"></i>
                 <span class="logo-text">轻舟·云</span>
             </div>
-            <div class="user-badge" id="userBadgeArea">
-                <!-- 动态渲染 -->
-            </div>
+            <div class="user-badge" id="userBadgeArea"></div>
         </div>
 
         <!-- 登录视图 -->
         <div id="loginView" class="login-panel">
             <div class="welcome-title">欢迎回来</div>
-            <div class="welcome-sub">连接你的 GitHub 仓库</div>
+            <div class="welcome-sub" id="loginSubtitle">连接你的 GitHub 仓库</div>
+            
+            <!-- Token 状态提示（当有保存的 Token 时显示） -->
+            <div id="tokenStatus" class="token-status hidden">
+                <i class="fas fa-check-circle"></i>
+                <span>Token 已保存，只需输入密码</span>
+            </div>
+            
+            <!-- 密码输入框 -->
             <div class="input-wrapper">
                 <i class="fas fa-lock"></i>
                 <input type="password" id="passwordInput" class="glass-input" placeholder="访问密码" autocomplete="off">
             </div>
+            
+            <!-- Token 输入框（默认隐藏，点"更换 Token"才显示） -->
+            <div id="tokenInputWrapper" class="input-wrapper hidden">
+                <i class="fas fa-key"></i>
+                <input type="password" id="tokenInput" class="glass-input" placeholder="GitHub Token (ghp_...)" autocomplete="off">
+            </div>
+            
             <button id="loginBtn" class="login-action-btn">验证 · 进入</button>
-            <div class="hint-text">使用 Token 或预设密码解锁</div>
+            
+            <!-- 切换 Token 输入的按钮 -->
+            <button id="toggleTokenBtn" class="secondary-btn">
+                <i class="fas fa-sync-alt"></i> 更换 Token
+            </button>
+            
+            <div class="hint-text" id="hintText">输入密码即可进入</div>
+            <div class="back-link">
+                <a href="/">← 返回个人主页</a>
+            </div>
         </div>
 
-        <!-- 文件管理视图 (初始隐藏) -->
+        <!-- 文件管理视图 -->
         <div id="fileView" class="file-manager hidden">
             <div class="toolbar">
                 <div class="path-breadcrumb">
@@ -393,7 +384,6 @@
                 </div>
             </div>
             <div class="file-list-container" id="fileListContainer">
-                <!-- 文件列表会动态渲染到这里 -->
                 <div class="loading-spinner">
                     <i class="fas fa-spinner fa-pulse"></i> 加载中...
                 </div>
@@ -405,30 +395,35 @@
         (function(){
             "use strict";
 
-            // ---------- 高级配置 ----------
+            // ---------- 固定配置 ----------
             const CONFIG = {
-                // 你的 GitHub 用户名
                 GITHUB_USER: 'Xenoncht',
-                // 你的仓库名
                 REPO: 'my-cloud-files',
-                // 你的 Personal Access Token (classic)，需勾选 repo 权限
-                TOKEN: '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',
-                // 访问密码 —— 可以设置一个简单的字符串
-                SITE_PASSWORD: 'chenhaotian2014',
-                // 分支 (默认 main 或 master)
                 BRANCH: 'main'
             };
+            
+            const SITE_PASSWORD = 'chenhaotian2014';
+            
+            // Token 存储的 key
+            const TOKEN_STORAGE_KEY = 'github_drive_token';
 
             // ---------- 全局状态 ----------
-            let currentPath = '';           // 例如 'folder1/sub'
-            let fileTreeCache = [];          // 当前路径下的内容
+            let currentPath = '';
+            let fileTreeCache = [];
             let isLoggedIn = false;
+            let userToken = '';
 
             // DOM 元素
             const loginView = document.getElementById('loginView');
             const fileView = document.getElementById('fileView');
             const passwordInput = document.getElementById('passwordInput');
+            const tokenInput = document.getElementById('tokenInput');
+            const tokenInputWrapper = document.getElementById('tokenInputWrapper');
             const loginBtn = document.getElementById('loginBtn');
+            const toggleTokenBtn = document.getElementById('toggleTokenBtn');
+            const tokenStatus = document.getElementById('tokenStatus');
+            const loginSubtitle = document.getElementById('loginSubtitle');
+            const hintText = document.getElementById('hintText');
             const userBadgeArea = document.getElementById('userBadgeArea');
             const currentPathLabel = document.getElementById('currentPathLabel');
             const fileListContainer = document.getElementById('fileListContainer');
@@ -436,26 +431,86 @@
             const newFolderBtn = document.getElementById('newFolderBtn');
             const refreshBtn = document.getElementById('refreshBtn');
 
-            // ---------- 辅助函数: API 请求封装 ----------
+            // ---------- Token 存储操作 ----------
+            function getStoredToken() {
+                return localStorage.getItem(TOKEN_STORAGE_KEY);
+            }
+            
+            function storeToken(token) {
+                localStorage.setItem(TOKEN_STORAGE_KEY, token);
+                userToken = token;
+            }
+            
+            function clearToken() {
+                localStorage.removeItem(TOKEN_STORAGE_KEY);
+                userToken = '';
+            }
+            
+            function hasStoredToken() {
+                return !!getStoredToken();
+            }
+
+            // 更新登录界面状态（根据是否有存储的 Token）
+            function updateLoginUI() {
+                const hasToken = hasStoredToken();
+                
+                if (hasToken) {
+                    tokenStatus.classList.remove('hidden');
+                    loginSubtitle.textContent = '欢迎回来';
+                    hintText.textContent = '输入密码即可进入';
+                    tokenInputWrapper.classList.add('hidden');
+                } else {
+                    tokenStatus.classList.add('hidden');
+                    loginSubtitle.textContent = '连接你的 GitHub 仓库';
+                    hintText.textContent = '首次使用需要输入 Token';
+                    tokenInputWrapper.classList.remove('hidden');
+                }
+            }
+
+            // 切换 Token 输入框的显示
+            function toggleTokenInput() {
+                if (tokenInputWrapper.classList.contains('hidden')) {
+                    tokenInputWrapper.classList.remove('hidden');
+                    toggleTokenBtn.innerHTML = '<i class="fas fa-times"></i> 取消更换';
+                    tokenStatus.classList.add('hidden');
+                    hintText.textContent = '输入新的 Token 将覆盖旧 Token';
+                } else {
+                    tokenInputWrapper.classList.add('hidden');
+                    toggleTokenBtn.innerHTML = '<i class="fas fa-sync-alt"></i> 更换 Token';
+                    updateLoginUI();
+                    tokenInput.value = '';
+                }
+            }
+
+            // ---------- API 请求封装 ----------
             async function githubApi(url, options = {}) {
                 const baseUrl = `https://api.github.com/repos/${CONFIG.GITHUB_USER}/${CONFIG.REPO}/contents`;
                 const fullUrl = url ? `${baseUrl}/${url}` : baseUrl;
                 
+                const token = userToken || getStoredToken();
+                if (!token) {
+                    throw new Error('未提供 Token');
+                }
+                
                 const headers = {
-                    'Authorization': `token ${CONFIG.TOKEN}`,
+                    'Authorization': `token ${token}`,
                     'Accept': 'application/vnd.github.v3+json',
                     ...options.headers
                 };
 
                 const response = await fetch(fullUrl, { ...options, headers });
                 if (!response.ok) {
+                    if (response.status === 401) {
+                        // Token 无效，清除存储
+                        clearToken();
+                        throw new Error('Token 无效或已过期，请重新输入');
+                    }
                     const err = await response.json().catch(() => ({}));
                     throw new Error(err.message || `HTTP ${response.status}`);
                 }
                 return response.json();
             }
 
-            // 获取文件/目录内容
             async function fetchContents(path) {
                 try {
                     return await githubApi(path);
@@ -465,7 +520,6 @@
                 }
             }
 
-            // 上传文件
             async function uploadFile(path, file) {
                 const content = await file.arrayBuffer();
                 const base64Content = btoa(String.fromCharCode(...new Uint8Array(content)));
@@ -478,18 +532,16 @@
                 await githubApi(fullPath, { method: 'PUT', body: JSON.stringify(body) });
             }
 
-            // 创建文件夹 (实质上是一个 .gitkeep 文件)
             async function createFolder(path, folderName) {
                 const fullPath = path ? `${path}/${folderName}/.gitkeep` : `${folderName}/.gitkeep`;
                 const body = {
                     message: `Create folder ${folderName}`,
-                    content: btoa(''), // 空文件
+                    content: btoa(''),
                     branch: CONFIG.BRANCH
                 };
                 await githubApi(fullPath, { method: 'PUT', body: JSON.stringify(body) });
             }
 
-            // 删除文件/文件夹 (注意: 需要 sha)
             async function deleteItem(itemPath, sha) {
                 const body = {
                     message: `Delete ${itemPath}`,
@@ -499,14 +551,12 @@
                 await githubApi(itemPath, { method: 'DELETE', body: JSON.stringify(body) });
             }
 
-            // ---------- 渲染文件列表 ----------
             function renderFileList(items) {
                 if (!items || items.length === 0) {
                     fileListContainer.innerHTML = `<div class="empty-message"><i class="fa-regular fa-folder-open"></i> 此文件夹为空</div>`;
                     return;
                 }
 
-                // 排序: 文件夹优先, 然后按名称
                 const sorted = [...items].sort((a, b) => {
                     if (a.type === 'dir' && b.type !== 'dir') return -1;
                     if (a.type !== 'dir' && b.type === 'dir') return 1;
@@ -515,7 +565,6 @@
 
                 let html = `<table class="file-table"><thead><tr><th>名称</th><th style="width:100px"></th></tr></thead><tbody>`;
                 
-                // 如果有父路径，加一个返回上一级
                 if (currentPath !== '') {
                     html += `<tr class="file-row" data-action="back"><td colspan="2"><div class="file-name"><i class="fas fa-arrow-left"></i> ...</div></td></tr>`;
                 }
@@ -523,20 +572,17 @@
                 sorted.forEach(item => {
                     const isDir = item.type === 'dir';
                     const icon = isDir ? 'fa-folder' : 'fa-file';
-                    const displayName = isDir ? item.name : item.name;
                     
                     html += `<tr class="file-row" data-path="${item.path}" data-type="${item.type}" data-sha="${item.sha}">`;
-                    html += `<td><div class="file-name"><i class="fas ${icon}"></i> ${displayName}</div></td>`;
+                    html += `<td><div class="file-name"><i class="fas ${icon}"></i> ${item.name}</div></td>`;
                     html += `<td style="text-align:right;"><i class="fas fa-trash-alt delete-icon" data-delete="${item.path}" data-sha="${item.sha}"></i></td>`;
                     html += `</tr>`;
                 });
                 html += `</tbody></table>`;
                 fileListContainer.innerHTML = html;
 
-                // 绑定点击事件 (进入文件夹 / 返回 / 删除)
                 document.querySelectorAll('.file-row').forEach(row => {
                     row.addEventListener('click', async (e) => {
-                        // 如果点击的是删除图标，不触发行点击
                         if (e.target.classList.contains('delete-icon')) return;
                         
                         const action = row.dataset.action;
@@ -554,7 +600,6 @@
                             currentPath = path;
                             await loadAndRender();
                         } else {
-                            // 文件: 打开下载链接
                             const item = items.find(i => i.path === path);
                             if (item && item.download_url) {
                                 window.open(item.download_url, '_blank');
@@ -563,7 +608,6 @@
                     });
                 });
 
-                // 绑定删除事件 (阻止冒泡)
                 document.querySelectorAll('.delete-icon').forEach(icon => {
                     icon.addEventListener('click', async (e) => {
                         e.stopPropagation();
@@ -589,40 +633,73 @@
                     currentPathLabel.textContent = currentPath ? `/${currentPath}` : '/';
                     renderFileList(items);
                 } catch (error) {
-                    fileListContainer.innerHTML = `<div class="empty-message">加载失败: ${error.message}</div>`;
+                    if (error.message.includes('Token 无效')) {
+                        alert('Token 已失效，请重新登录');
+                        logout();
+                    } else {
+                        fileListContainer.innerHTML = `<div class="empty-message">加载失败: ${error.message}</div>`;
+                    }
                 }
             }
 
-            // 登录逻辑
+            function logout() {
+                isLoggedIn = false;
+                loginView.classList.remove('hidden');
+                fileView.classList.add('hidden');
+                passwordInput.value = '';
+                tokenInput.value = '';
+                userBadgeArea.innerHTML = '';
+                updateLoginUI();
+            }
+
             function doLogin() {
                 const pwd = passwordInput.value.trim();
-                if (pwd === CONFIG.SITE_PASSWORD) {
-                    isLoggedIn = true;
-                    loginView.classList.add('hidden');
-                    fileView.classList.remove('hidden');
-                    userBadgeArea.innerHTML = `
-                        <span class="status-badge"><i class="fas fa-circle" style="font-size: 0.5rem; color: #3fb58b;"></i> 已连接 GitHub</span>
-                        <button class="logout-btn" id="logoutAction"><i class="fas fa-sign-out-alt"></i></button>
-                    `;
-                    document.getElementById('logoutAction').addEventListener('click', () => {
-                        isLoggedIn = false;
-                        loginView.classList.remove('hidden');
-                        fileView.classList.add('hidden');
-                        passwordInput.value = '';
-                        userBadgeArea.innerHTML = '';
-                    });
-                    
-                    currentPath = '';
-                    loadAndRender();
-                } else {
-                    alert('密码错误');
+                
+                // 获取 Token：优先使用输入框的，如果没有输入则使用存储的
+                let token = tokenInput.value.trim();
+                if (!token) {
+                    token = getStoredToken();
                 }
+                
+                if (!token) {
+                    alert('请输入 GitHub Token');
+                    return;
+                }
+                
+                if (!token.startsWith('ghp_') && !token.startsWith('github_pat_')) {
+                    alert('Token 格式不正确，应以 ghp_ 或 github_pat_ 开头');
+                    return;
+                }
+                
+                if (pwd !== SITE_PASSWORD) {
+                    alert('密码错误');
+                    return;
+                }
+                
+                // 登录成功
+                storeToken(token);
+                userToken = token;
+                isLoggedIn = true;
+                loginView.classList.add('hidden');
+                fileView.classList.remove('hidden');
+                userBadgeArea.innerHTML = `
+                    <span class="status-badge"><i class="fas fa-circle" style="font-size: 0.5rem; color: #3fb58b;"></i> 已连接 GitHub</span>
+                    <button class="logout-btn" id="logoutAction"><i class="fas fa-sign-out-alt"></i> 退出</button>
+                `;
+                document.getElementById('logoutAction').addEventListener('click', () => {
+                    logout();
+                });
+                
+                currentPath = '';
+                loadAndRender();
             }
 
-            // 初始化事件监听
             function bindEvents() {
                 loginBtn.addEventListener('click', doLogin);
                 passwordInput.addEventListener('keypress', (e) => { if(e.key === 'Enter') doLogin(); });
+                tokenInput.addEventListener('keypress', (e) => { if(e.key === 'Enter') doLogin(); });
+                
+                toggleTokenBtn.addEventListener('click', toggleTokenInput);
                 
                 refreshBtn.addEventListener('click', () => loadAndRender());
                 
@@ -639,11 +716,6 @@
                         alert('上传失败: ' + err.message);
                     }
                 });
-                
-                // 点击上传按钮触发文件选择
-                document.querySelector('label.icon-btn').addEventListener('click', (e) => {
-                    // 实际上 label 已经关联 input，不需要额外操作
-                });
 
                 newFolderBtn.addEventListener('click', async () => {
                     const name = prompt('输入文件夹名称:');
@@ -657,18 +729,9 @@
                 });
             }
 
-            // 启动时检查是否替换了配置
-            function validateConfig() {
-                if (CONFIG.GITHUB_USER === 'YOUR_GITHUB_USERNAME' || CONFIG.TOKEN === 'YOUR_GITHUB_TOKEN') {
-                    alert('请先在代码开头的 CONFIG 中填写你的 GitHub 用户名、仓库名和 Token。');
-                    return false;
-                }
-                return true;
-            }
-
-            if (validateConfig()) {
-                bindEvents();
-            }
+            // 初始化
+            updateLoginUI();
+            bindEvents();
         })();
     </script>
 </body>
