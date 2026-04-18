@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>欢迎回来，陈昊天</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+            background-color: #000;
+        }
+        
+        /* 左侧导航栏 */
+        .sidebar {
+            width: 200px;
+            background-color: #000;
+            color: white;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            z-index: 10;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.5);
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            text-align: center;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #333;
+            color: #fff;
+        }
+        
+        .nav-links {
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-bottom: 15px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            border-radius: 8px;
+            transition: all 0.3s;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .nav-links a:hover {
+            background-color: #333;
+            transform: translateX(5px);
+        }
+        
+        .nav-links i {
+            margin-right: 10px;
+            font-size: 18px;
+        }
+        
+        /* 主内容区 */
+        .main-content {
+            flex: 1;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        
+        /* 背景图片 */
+        .background-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('./images/mountain-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            z-index: -1;
+            filter: brightness(0.7);
+        }
+        
+        /* 欢迎文字 */
+        .welcome-text {
+            text-align: center;
+            color: white;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+            margin-bottom: 50px;
+        }
+        
+        .welcome-text h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+        
+        /* 打字机效果 */
+        .typewriter {
+            font-size: 24px;
+            min-height: 100px;
+            max-width: 800px;
+            text-align: center;
+            margin: 0 auto;
+            color: white;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+        }
+        
+        .cursor {
+            display: inline-block;
+            width: 3px;
+            background-color: white;
+            margin-left: 5px;
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                height: auto;
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+            
+            .logo {
+                margin-bottom: 0;
+                border-bottom: none;
+                border-right: 1px solid #333;
+                padding-right: 15px;
+            }
+            
+            .nav-links {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin-bottom: 0;
+                margin-left: 10px;
+            }
+            
+            .welcome-text h1 {
+                font-size: 36px;
+            }
+            
+            .typewriter {
+                font-size: 18px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- 左侧导航栏 -->
+    <div class="sidebar">
+        <div class="logo">陈昊天</div>
+        <ul class="nav-links">
+            <li>
+                <a href="https://www.bilibili.com" target="_blank">
+                    <i class="fab fa-bilibili"></i> B站
+                </a>
+            </li>
+            <li>
+                <a href="https://github.com" target="_blank">
+                    <i class="fab fa-github"></i> GitHub
+                </a>
+            </li>
+            <li>
+                <a href="https://www.deepseek.com" target="_blank">
+                    <i class="fas fa-robot"></i> DeepSeek
+                </a>
+            </li>
+            <li>
+                <a href="https://outlook.live.com" target="_blank">
+                    <i class="fas fa-envelope"></i> Outlook
+                </a>
+            </li>
+            <li>
+                <a href="/drive">
+                <i class="fas fa-cloud"></i> 我的网盘
+                </a>
+            </li>
+        </ul>
+    </div>
+    
+    <!-- 主内容区 -->
+    <div class="main-content">
+        <!-- 背景图片 -->
+        <div class="background-image"></div>
+        
+        <!-- 欢迎文字 -->
+        <div class="welcome-text">
+            <h1>欢迎回来，陈昊天</h1>
+        </div>
+        
+        <!-- 打字机效果区域 -->
+        <div class="typewriter" id="typewriter"></div>
+    </div>
+
+    <script>
+        // 名言列表
+        const quotes = [
+            "成功不是将来才有的，而是从决定去做的那一刻起，持续累积而成。",
+            "人生的价值，并不是用时间，而是用深度去衡量的。",
+            "生活就像海洋，只有意志坚强的人，才能到达彼岸。",
+            "世上没有绝望的处境，只有对处境绝望的人。",
+            "路是脚踏出来的，历史是人写出来的。人的每一步行动都在书写自己的历史。",
+            "不要等待机会，而要创造机会。",
+            "一个人的价值，应该看他贡献什么，而不应当看他取得什么。",
+            "生活不可能像你想象得那么好，但也不会像你想象得那么糟。"
+        ];
+        
+        // 获取存储的名言索引
+        function getStoredQuoteIndex() {
+            const storedIndex = localStorage.getItem('quoteIndex');
+            return storedIndex !== null ? parseInt(storedIndex) : null;
+        }
+        
+        // 存储名言索引
+        function storeQuoteIndex(index) {
+            localStorage.setItem('quoteIndex', index);
+        }
+        
+        // 获取新的随机名言索引
+        function getNewQuoteIndex() {
+            let newIndex;
+            const storedIndex = getStoredQuoteIndex();
+            
+            // 如果已有存储的索引，则使用下一个索引
+            if (storedIndex !== null) {
+                newIndex = (storedIndex + 1) % quotes.length;
+            } else {
+                // 否则随机选择一个
+                newIndex = Math.floor(Math.random() * quotes.length);
+            }
+            
+            storeQuoteIndex(newIndex);
+            return newIndex;
+        }
+        
+        // 打字机效果实现
+        function typeWriter() {
+            const typewriterElement = document.getElementById('typewriter');
+            const quoteIndex = getNewQuoteIndex();
+            const currentQuote = quotes[quoteIndex];
+            let currentCharIndex = 0;
+            const typingSpeed = 100;
+            
+            function type() {
+                if (currentCharIndex < currentQuote.length) {
+                    typewriterElement.innerHTML = currentQuote.substring(0, currentCharIndex + 1) + '<span class="cursor">|</span>';
+                    currentCharIndex++;
+                    setTimeout(type, typingSpeed);
+                } else {
+                    // 打字完成，显示静态文本
+                    typewriterElement.innerHTML = currentQuote;
+                }
+            }
+            
+            // 开始打字
+            type();
+        }
+        
+        // 页面加载完成后启动打字机效果
+        window.onload = function() {
+            setTimeout(typeWriter, 1000);
+        };
+        
+        // 背景图片更换功能（可选）
+        function changeBackground(imageUrl) {
+            document.querySelector('.background-image').style.backgroundImage = `url('${imageUrl}')`;
+        }
+        
+        // 示例：如何更换背景图片
+        // changeBackground('https://example.com/your-image.jpg');
+    </script>
+</body>
+</html>
