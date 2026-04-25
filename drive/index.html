@@ -275,10 +275,20 @@
         .delete-icon {
             color: #a0b3c9;
             cursor: pointer;
+            margin-left: 10px;
         }
 
         .delete-icon:hover {
             color: #c23b3b;
+        }
+
+        .download-icon {
+            color: #a0b3c9;
+            cursor: pointer;
+        }
+
+        .download-icon:hover {
+            color: #2b6eb3;
         }
 
         .empty-message {
@@ -336,19 +346,16 @@
             <div class="welcome-title">欢迎回来</div>
             <div class="welcome-sub" id="loginSubtitle">连接你的 GitHub 仓库</div>
             
-            <!-- Token 状态提示（当有保存的 Token 时显示） -->
             <div id="tokenStatus" class="token-status hidden">
                 <i class="fas fa-check-circle"></i>
                 <span>Token 已保存，只需输入密码</span>
             </div>
             
-            <!-- 密码输入框 -->
             <div class="input-wrapper">
                 <i class="fas fa-lock"></i>
                 <input type="password" id="passwordInput" class="glass-input" placeholder="访问密码" autocomplete="off">
             </div>
             
-            <!-- Token 输入框（默认隐藏，点"更换 Token"才显示） -->
             <div id="tokenInputWrapper" class="input-wrapper hidden">
                 <i class="fas fa-key"></i>
                 <input type="password" id="tokenInput" class="glass-input" placeholder="GitHub Token (ghp_...)" autocomplete="off">
@@ -356,7 +363,6 @@
             
             <button id="loginBtn" class="login-action-btn">验证 · 进入</button>
             
-            <!-- 切换 Token 输入的按钮 -->
             <button id="toggleTokenBtn" class="secondary-btn">
                 <i class="fas fa-sync-alt"></i> 更换 Token
             </button>
@@ -395,7 +401,7 @@
         (function(){
             "use strict";
 
-            // ---------- 固定配置 ----------
+            // ---------- 配置 ----------
             const CONFIG = {
                 GITHUB_USER: 'Xenoncht',
                 REPO: 'my-cloud-files',
@@ -403,13 +409,10 @@
             };
             
             const SITE_PASSWORD = 'chenhaotian2014';
-            
-            // Token 存储的 key
             const TOKEN_STORAGE_KEY = 'github_drive_token';
 
-            // ---------- 全局状态 ----------
+            // ---------- 状态 ----------
             let currentPath = '';
-            let fileTreeCache = [];
             let isLoggedIn = false;
             let userToken = '';
 
@@ -431,7 +434,7 @@
             const newFolderBtn = document.getElementById('newFolderBtn');
             const refreshBtn = document.getElementById('refreshBtn');
 
-            // ---------- Token 存储操作 ----------
+            // ---------- Token 操作 ----------
             function getStoredToken() {
                 return localStorage.getItem(TOKEN_STORAGE_KEY);
             }
@@ -450,10 +453,8 @@
                 return !!getStoredToken();
             }
 
-            // 更新登录界面状态（根据是否有存储的 Token）
             function updateLoginUI() {
                 const hasToken = hasStoredToken();
-                
                 if (hasToken) {
                     tokenStatus.classList.remove('hidden');
                     loginSubtitle.textContent = '欢迎回来';
@@ -467,7 +468,6 @@
                 }
             }
 
-            // 切换 Token 输入框的显示
             function toggleTokenInput() {
                 if (tokenInputWrapper.classList.contains('hidden')) {
                     tokenInputWrapper.classList.remove('hidden');
@@ -482,7 +482,7 @@
                 }
             }
 
-            // ---------- API 请求封装 ----------
+            // ---------- API 请求 ----------
             async function githubApi(url, options = {}) {
                 const baseUrl = `https://api.github.com/repos/${CONFIG.GITHUB_USER}/${CONFIG.REPO}/contents`;
                 const fullUrl = url ? `${baseUrl}/${url}` : baseUrl;
@@ -501,7 +501,6 @@
                 const response = await fetch(fullUrl, { ...options, headers });
                 if (!response.ok) {
                     if (response.status === 401) {
-                        // Token 无效，清除存储
                         clearToken();
                         throw new Error('Token 无效或已过期，请重新输入');
                     }
@@ -542,7 +541,35 @@
                 await githubApi(fullPath, { method: 'PUT', body: JSON.stringify(body) });
             }
 
-            async function deleteItem(itemPath, sha) {
+            // ========== 递归获取文件夹内所有文件 ==========
+            async function getAllFilesInFolder(folderPath) {
+                let allFiles = [];
+                const contents = await fetchContents(folderPath);
+                
+                for (const item of contents) {
+                    if (item.type === 'dir') {
+                        const subFiles = await getAllFilesInFolder(item.path);
+                        allFiles = allFiles.concat(subFiles);
+                    }
+                    allFiles.push(item);
+                }
+                
+                return allFiles;
+            }
+
+            // ========== 删除文件夹（递归删除） ==========
+            async function deleteFolder(folderPath) {
+                const allItems = await getAllFilesInFolder(folderPath);
+                
+                // 按路径深度倒序排列，先删深层文件
+                allItems.sort((a, b) => b.path.length - a.path.length);
+                
+                for (const item of allItems) {
+                    await deleteSingleItem(item.path, item.sha);
+                }
+            }
+
+            async function deleteSingleItem(itemPath, sha) {
                 const body = {
                     message: `Delete ${itemPath}`,
                     sha: sha,
@@ -551,6 +578,54 @@
                 await githubApi(itemPath, { method: 'DELETE', body: JSON.stringify(body) });
             }
 
+            // ========== 下载文件 ==========
+            async function downloadFile(filePath, fileName) {
+                try {
+                    // 获取文件内容（包含 download_url）
+                    const fileData = await githubApi(filePath);
+                    
+                    if (fileData.download_url) {
+                        // 方法：使用 fetch 获取文件内容，然后创建 Blob 下载
+                        const response = await fetch(fileData.download_url);
+                        const blob = await response.blob();
+                        
+                        // 创建下载链接
+                        const url = window.URL.createObjectURL(blob);
+                        const a = document.createElement('a');
+                        a.href = url;
+                        a.download = fileName;
+                        document.body.appendChild(a);
+                        a.click();
+                        document.body.removeChild(a);
+                        window.URL.revokeObjectURL(url);
+                    } else {
+                        // 对于某些文件类型，GitHub 可能不提供 download_url
+                        // 使用 content 字段（base64 编码）
+                        if (fileData.content) {
+                            const byteCharacters = atob(fileData.content.replace(/\s/g, ''));
+                            const byteNumbers = new Array(byteCharacters.length);
+                            for (let i = 0; i < byteCharacters.length; i++) {
+                                byteNumbers[i] = byteCharacters.charCodeAt(i);
+                            }
+                            const byteArray = new Uint8Array(byteNumbers);
+                            const blob = new Blob([byteArray]);
+                            
+                            const url = window.URL.createObjectURL(blob);
+                            const a = document.createElement('a');
+                            a.href = url;
+                            a.download = fileName;
+                            document.body.appendChild(a);
+                            a.click();
+                            document.body.removeChild(a);
+                            window.URL.revokeObjectURL(url);
+                        }
+                    }
+                } catch (error) {
+                    alert('下载失败: ' + error.message);
+                }
+            }
+
+            // ---------- 渲染 ----------
             function renderFileList(items) {
                 if (!items || items.length === 0) {
                     fileListContainer.innerHTML = `<div class="empty-message"><i class="fa-regular fa-folder-open"></i> 此文件夹为空</div>`;
@@ -563,7 +638,7 @@
                     return a.name.localeCompare(b.name);
                 });
 
-                let html = `<table class="file-table"><thead><tr><th>名称</th><th style="width:100px"></th></tr></thead><tbody>`;
+                let html = `<table class="file-table"><thead><tr><th>名称</th><th style="width:120px">操作</th></tr></thead><tbody>`;
                 
                 if (currentPath !== '') {
                     html += `<tr class="file-row" data-action="back"><td colspan="2"><div class="file-name"><i class="fas fa-arrow-left"></i> ...</div></td></tr>`;
@@ -571,19 +646,29 @@
 
                 sorted.forEach(item => {
                     const isDir = item.type === 'dir';
-                    const icon = isDir ? 'fa-folder' : 'fa-file';
+                    const icon = isDir ? 'fa-folder' : getFileIcon(item.name);
                     
-                    html += `<tr class="file-row" data-path="${item.path}" data-type="${item.type}" data-sha="${item.sha}">`;
+                    html += `<tr class="file-row" data-path="${item.path}" data-type="${item.type}" data-sha="${item.sha}" data-name="${item.name}">`;
                     html += `<td><div class="file-name"><i class="fas ${icon}"></i> ${item.name}</div></td>`;
-                    html += `<td style="text-align:right;"><i class="fas fa-trash-alt delete-icon" data-delete="${item.path}" data-sha="${item.sha}"></i></td>`;
-                    html += `</tr>`;
+                    html += `<td style="text-align:right;">`;
+                    
+                    if (!isDir) {
+                        // 文件：显示下载按钮
+                        html += `<i class="fas fa-download download-icon" data-download="${item.path}" data-name="${item.name}" title="下载"></i>`;
+                    }
+                    
+                    // 删除按钮
+                    html += `<i class="fas fa-trash-alt delete-icon" data-delete="${item.path}" data-sha="${item.sha}" data-type="${item.type}" title="删除"></i>`;
+                    html += `</td></tr>`;
                 });
                 html += `</tbody></table>`;
                 fileListContainer.innerHTML = html;
 
+                // 绑定行点击（进入文件夹 / 返回）
                 document.querySelectorAll('.file-row').forEach(row => {
                     row.addEventListener('click', async (e) => {
-                        if (e.target.classList.contains('delete-icon')) return;
+                        // 如果点击的是图标，不触发行点击
+                        if (e.target.classList.contains('delete-icon') || e.target.classList.contains('download-icon')) return;
                         
                         const action = row.dataset.action;
                         if (action === 'back') {
@@ -599,37 +684,73 @@
                         if (type === 'dir') {
                             currentPath = path;
                             await loadAndRender();
-                        } else {
-                            const item = items.find(i => i.path === path);
-                            if (item && item.download_url) {
-                                window.open(item.download_url, '_blank');
-                            }
                         }
                     });
                 });
 
+                // 绑定下载事件
+                document.querySelectorAll('.download-icon').forEach(icon => {
+                    icon.addEventListener('click', async (e) => {
+                        e.stopPropagation();
+                        const filePath = icon.dataset.download;
+                        const fileName = icon.dataset.name;
+                        await downloadFile(filePath, fileName);
+                    });
+                });
+
+                // 绑定删除事件
                 document.querySelectorAll('.delete-icon').forEach(icon => {
                     icon.addEventListener('click', async (e) => {
                         e.stopPropagation();
                         const path = icon.dataset.delete;
                         const sha = icon.dataset.sha;
-                        if (confirm(`确定要删除 ${path} 吗？`)) {
+                        const type = icon.dataset.type;
+                        const itemName = path.split('/').pop();
+                        
+                        const confirmMsg = type === 'dir' 
+                            ? `确定要删除文件夹 "${itemName}" 及其所有内容吗？`
+                            : `确定要删除 "${itemName}" 吗？`;
+                            
+                        if (confirm(confirmMsg)) {
                             try {
-                                await deleteItem(path, sha);
+                                if (type === 'dir') {
+                                    fileListContainer.innerHTML = `<div class="loading-spinner"><i class="fas fa-spinner fa-pulse"></i> 正在删除文件夹...</div>`;
+                                    await deleteFolder(path);
+                                } else {
+                                    await deleteSingleItem(path, sha);
+                                }
                                 await loadAndRender();
                             } catch (error) {
                                 alert('删除失败: ' + error.message);
+                                await loadAndRender();
                             }
                         }
                     });
                 });
             }
 
+            // 根据文件名获取图标
+            function getFileIcon(fileName) {
+                const ext = fileName.split('.').pop().toLowerCase();
+                const iconMap = {
+                    'jpg': 'fa-file-image', 'jpeg': 'fa-file-image', 'png': 'fa-file-image', 'gif': 'fa-file-image',
+                    'mp4': 'fa-file-video', 'avi': 'fa-file-video', 'mov': 'fa-file-video',
+                    'mp3': 'fa-file-audio', 'wav': 'fa-file-audio',
+                    'pdf': 'fa-file-pdf',
+                    'doc': 'fa-file-word', 'docx': 'fa-file-word',
+                    'xls': 'fa-file-excel', 'xlsx': 'fa-file-excel',
+                    'ppt': 'fa-file-powerpoint', 'pptx': 'fa-file-powerpoint',
+                    'zip': 'fa-file-archive', 'rar': 'fa-file-archive', '7z': 'fa-file-archive',
+                    'txt': 'fa-file-lines', 'md': 'fa-file-lines',
+                    'js': 'fa-file-code', 'html': 'fa-file-code', 'css': 'fa-file-code'
+                };
+                return iconMap[ext] || 'fa-file';
+            }
+
             async function loadAndRender() {
                 try {
                     fileListContainer.innerHTML = `<div class="loading-spinner"><i class="fas fa-spinner fa-pulse"></i> 读取中...</div>`;
                     const items = await fetchContents(currentPath);
-                    fileTreeCache = items;
                     currentPathLabel.textContent = currentPath ? `/${currentPath}` : '/';
                     renderFileList(items);
                 } catch (error) {
@@ -654,8 +775,6 @@
 
             function doLogin() {
                 const pwd = passwordInput.value.trim();
-                
-                // 获取 Token：优先使用输入框的，如果没有输入则使用存储的
                 let token = tokenInput.value.trim();
                 if (!token) {
                     token = getStoredToken();
@@ -667,7 +786,7 @@
                 }
                 
                 if (!token.startsWith('ghp_') && !token.startsWith('github_pat_')) {
-                    alert('Token 格式不正确，应以 ghp_ 或 github_pat_ 开头');
+                    alert('Token 格式不正确');
                     return;
                 }
                 
@@ -676,7 +795,6 @@
                     return;
                 }
                 
-                // 登录成功
                 storeToken(token);
                 userToken = token;
                 isLoggedIn = true;
@@ -686,9 +804,7 @@
                     <span class="status-badge"><i class="fas fa-circle" style="font-size: 0.5rem; color: #3fb58b;"></i> 已连接 GitHub</span>
                     <button class="logout-btn" id="logoutAction"><i class="fas fa-sign-out-alt"></i> 退出</button>
                 `;
-                document.getElementById('logoutAction').addEventListener('click', () => {
-                    logout();
-                });
+                document.getElementById('logoutAction').addEventListener('click', () => logout());
                 
                 currentPath = '';
                 loadAndRender();
@@ -698,9 +814,7 @@
                 loginBtn.addEventListener('click', doLogin);
                 passwordInput.addEventListener('keypress', (e) => { if(e.key === 'Enter') doLogin(); });
                 tokenInput.addEventListener('keypress', (e) => { if(e.key === 'Enter') doLogin(); });
-                
                 toggleTokenBtn.addEventListener('click', toggleTokenInput);
-                
                 refreshBtn.addEventListener('click', () => loadAndRender());
                 
                 fileUploadInput.addEventListener('change', async (e) => {
@@ -729,7 +843,6 @@
                 });
             }
 
-            // 初始化
             updateLoginUI();
             bindEvents();
         })();
